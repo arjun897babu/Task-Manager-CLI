@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { ErrorType, ITask, Status } from "../constants/constants";
 import FileManager from "../file/file-manager";
-import { helper, logger } from "../_default";
+import BaseError from "../error/error";
 
 const fileManager = new FileManager();
 
@@ -19,13 +19,45 @@ export default class Task {
         return fileManager.get()
     }
 
-    listSingle(taskId: string='') {
+    listSingle(taskId: string = '') {
         return fileManager.getSingle(taskId)
+    }
+
+    update(taskId: string, newTask: string) {
+        const existingTask = fileManager.getSingle(taskId)
+        if (!existingTask) {
+            throw new BaseError(`Task ${taskId} is not found`, ErrorType.WARNING)
+        };
+
+        const updatedTask = this.generateUpdatedTask({ ...existingTask, task: newTask });
+        fileManager.update(updatedTask)
+
+    }
+
+    updateStatus(taskId: string, status: Status) {
+        const existingTask = fileManager.getSingle(taskId)
+
+        if (!existingTask) {
+            throw new BaseError(`Task ${taskId} is not found`, ErrorType.WARNING)
+        };
+
+        const updatedTask = this.generateUpdatedTask({ ...existingTask, status });
+        fileManager.update(updatedTask)
+    }
+
+    delete(taskId: string = '') {
+        const existingTask = fileManager.getSingle(taskId)
+
+        if (!existingTask) {
+            throw new BaseError(`Task ${taskId} is not found`, ErrorType.WARNING)
+        };
+
+        fileManager.delete(taskId)
     }
 
     private generateTask(task: string = ''): ITask {
         const date = new Date().toISOString();
-        
+
         return {
             id: this.generateId(),
             status: Status.IN_PROGRESS,

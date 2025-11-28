@@ -6,6 +6,7 @@ export enum BuiltInCMD {
     LIST = 'list',
     LIST_ALL = '-a',
     HELP = 'help',
+    EXIT='exit'
 
 }
 

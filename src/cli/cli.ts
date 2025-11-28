@@ -34,5 +34,6 @@ export default class CLI {
 
     close() {
         this.rl.close();
+        process.exit(1)
     }
 }

@@ -1,4 +1,5 @@
 import chalk from 'chalk';
+import { ITask } from '../constants/constants';
 
 export default class Logger {
 
@@ -27,6 +28,20 @@ export default class Logger {
     success(...args: any) {
         console.log(chalk.blueBright(this.format(args)));
     }
-  
+
+    logTasks(tasks: ITask[]) {
+
+        tasks.forEach((t, i) => {
+            console.log(
+                chalk.white(`${i + 1}. `) +
+                chalk.cyan(`[${t.id}] `) +
+                chalk.greenBright(t.task) +
+                chalk.redBright(` (${t.status})`)
+            );
+        });
+
+    }
+
+
 
 }

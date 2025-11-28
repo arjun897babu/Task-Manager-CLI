@@ -20,6 +20,28 @@ export default class FileManager {
         return data.find((task) => task.id == taskId);
     }
 
+    update(task: ITask) {
+
+        const tasks = this.readFile();
+
+        const index = tasks.findIndex((tsk) => tsk.id == task.id);
+
+        if (index === -1) throw new BaseError(`Task ${task.id} is not found`, ErrorType.WARNING);
+
+        tasks[index] = {
+            ...tasks[index],
+            ...task
+        }
+
+        this.writeFile(tasks)
+    }
+
+    delete(taskId: string) {
+        const tasks = this.readFile();
+        const filteredTasks = tasks.filter((tsk) => tsk.id !== taskId);
+        this.writeFile(filteredTasks)
+    }
+
     private writeFile(task: ITask[]) {
         writeFileSync(this.filePath, JSON.stringify(task, null, 2), 'utf-8')
     }

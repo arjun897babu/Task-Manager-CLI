@@ -14,15 +14,14 @@ export default class Helper {
             delete  <taskId>                Delete an existing task
             mark    <taskId> <status>       Mark a task as in-progress or done
 
-            list -a                         List all tasks
-            list <taskId>                   Show a specific task
-            list <progression>              List tasks filtered by progression (in-progress, done)
+            list    -a                      List all tasks
+            list    <taskId>                Show a specific task
+            list    <progression>           List tasks filtered by progression (in-progress, done)
 
         `.trim()
 
     CLIUsage() {
         logger.log(this.helpText);
-        process.exit(1)
     }
 
     isCMDExists(cmd: string = '') {
