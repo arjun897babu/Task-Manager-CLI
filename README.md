@@ -46,67 +46,59 @@ Run the application in development mode with ts-node:
 ```bash
 npm run dev
 ```
-
-### Production Mode
-
-Build and run the compiled application:
-```bash
-npm start
-```
-
-### Available Commands
-
-Once the CLI is running, use the following commands:
-
-#### Add a Task
-```
-add <task description>
-```
-Example:
-```
-$ add Buy groceries
-Task abc123 saved
-```
-
-#### List All Tasks
-```
-list -a
-```
-Displays all your tasks with their IDs, status, and creation dates.
-
-#### List a Specific Task
-```
-list <taskId>
-```
-Example:
-```
-$ list abc123
-```
-Shows details of a specific task.
-
-#### Update a Task
-```
-update <taskId> <new description>
-```
-Modifies the description of an existing task.
-
-#### Mark Task Status
-```
-mark <taskId> <status>
-```
-Change task status to either `done` or `in-progress`.
-
-#### Delete a Task
-```
-delete <taskId>
-```
-Removes a task from your list.
+ 
 
 #### Help
 ```
 help
 ```
 Displays usage information for all commands.
+
+## Install Globally (make `task` available)
+
+You can make the CLI available system-wide as the `task` command. Two common approaches are shown below.
+
+- Using `npm link` (recommended for local development):
+
+```powershell
+npm run build    # ensure `dist/index.js` exists
+npm link         # registers this package globally under the name in package.json
+# now you can run `task` from any folder
+task --help
+```
+ 
+
+Notes:
+- If your `package.json` `bin` field points to the compiled `dist/index.js`, build first with `npm run build` before linking or installing globally.
+- To remove the global link during development:
+
+```powershell
+npm unlink -g task-manager-cli
+```
+
+## Run the CLI via `task` (examples)
+
+After linking or installing globally you can run commands with the `task` binary exactly like the interactive CLI.
+
+```powershell
+# Add a new task
+task add "Buy groceries"
+
+# List all tasks
+task list -a
+
+# List a specific task
+task list <taskId>
+
+# Update a task
+task update <taskId> "New description"
+
+# Mark a task as done
+task mark <taskId> done
+
+# Delete a task
+task delete <taskId>
+```
 
 ## Project Structure
 

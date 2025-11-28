@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "Task manager command line tool with NodeJS",
   "main": "dist/index.js",
+  "bin": {
+    "task": "dist/index.js"
+  },
   "scripts": {
     "dev": "ts-node src/index.ts",
     "start": "npm run build && node dist/index.js",

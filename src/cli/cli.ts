@@ -9,14 +9,29 @@ export default class CLI {
         this.rl = createInterface({
             input: stdin,
             output: stdout,
-            prompt: "$ ",
+            prompt: "task $ ",
         });
     }
 
 
     start() {
+        logger.success(`
+                    ████████╗ █████╗ ███████╗██╗  ██╗
+                    ╚══██╔══╝██╔══██╗██╔════╝██║ ██╔╝
+                       ██║   ███████║███████╗█████╔╝ 
+                       ██║   ██╔══██║╚════██║██╔═██╗ 
+                       ██║   ██║  ██║███████║██║  ██╗
+                       ╚═╝   ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝
+
+                    ███╗   ███╗ █████╗ ███╗   ██╗ █████╗  ██████╗ ███████╗██████╗ 
+                    ████╗ ████║██╔══██╗████╗  ██║██╔══██╗██╔════╝ ██╔════╝██╔══██╗
+                    ██╔████╔██║███████║██╔██╗ ██║███████║██║  ███╗█████╗  ██████╔╝
+                    ██║╚██╔╝██║██╔══██║██║╚██╗██║██╔══██║██║   ██║██╔══╝  ██╔══██╗
+                    ██║ ╚═╝ ██║██║  ██║██║ ╚████║██║  ██║╚██████╔╝███████╗██║  ██║
+                    ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝╚═╝  ╚═╝ ╚═════╝ ╚══════╝╚═╝  ╚═╝
+                    `)
         logger.highlight(`Welcome to TASK MANAGER CLI`);
-        logger.info(`A simple command-line tool to manage your daily tasks.`);
+        logger.info(`\nA simple command-line tool to manage your daily tasks.\n`);
         this.prompt()
     }
 
